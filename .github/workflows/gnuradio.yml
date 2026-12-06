@@ -1,0 +1,42 @@
+name: GNU Radio
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNU Radio and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake gnuradio-dev
+      - name: Configure
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/gmuground" \
+            -DGR_PYTHON_DIR=lib/python3/dist-packages \
+            -DPYTHON_EXECUTABLE=/usr/bin/python3 \
+            -DENABLE_DOXYGEN=OFF
+      - name: Build and test
+        run: |
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Install module and compile hierarchies
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          cmake --install build
+          export PYTHONPATH="$RUNNER_TEMP/gmuground/lib/python3/dist-packages:$PYTHONPATH"
+          export GRC_BLOCKS_PATH="$RUNNER_TEMP/gmuground/share/gnuradio/grc/blocks"
+          /usr/bin/python3 -c 'import gmuground'
+          grcc -o build/hier apps/Maximal_Combining.grc apps/Combining_Selection.grc apps/Delay_Sync.grc
+          /usr/bin/python3 -m py_compile build/hier/Maximal_Combining.py build/hier/Combine_select.py build/hier/Delay_sync.py
