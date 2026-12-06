@@ -24,13 +24,6 @@ description here (python/__init__.py).
 '''
 from __future__ import unicode_literals
 
-# import swig generated symbols into the gmuground namespace
-try:
-    # this might fail if the module is python-only
-    from .gmuground_swig import *
-except ImportError:
-    pass
-
 # import any pure python here
 from .sqrt import sqrt
 from .snr_selector import snr_selector

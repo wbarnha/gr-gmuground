@@ -7,29 +7,9 @@ Art produced and reused with permission from Jae Wook Choi.
 Winner of the Outstanding ECE Senior Design Project Award for Spring 2020.
 
 # Installation
-If you don't already have GNU Radio, you can quickly install it using [this](https://github.com/wbarnha/grsetup) Shell script. For all scripts, it is assumed that Ubuntu 18.04 or later is being used (note that as of this commit, gr-limesdr isn't currently compatible with versions later than 18.04).
+The module requires [GNU Radio](https://github.com/gnuradio/gnuradio) 3.10 or later and CMake 3.16 or later. GNU Radio must be installed before building this Python-only module.
 
-The following dependencies must be installed:
-
-- [GNU Radio](https://github.com/gnuradio/gnuradio) (>=3.8.0)
-- [gr-limesdr](https://github.com/myriadrf/gr-limesdr) (gr-3.8) 
-- [gr-satellites](https://github.com/daniestevez/gr-satellites) 
-- [gr-gpredict-doppler](https://github.com/ghostop14/gr-gpredict-doppler) (maint-3.8)
-- [gr-filerepeater](https://github.com/ghostop14/gr-filerepeater)
-- [gr-fosphor](https://github.com/osmocom/gr-fosphor) (gr3.8)
-- [gr-display](https://github.com/wbarnha/gr-display)
-- [gr-guiextra](https://github.com/wbarnha/gr-guiextra)
-- [libfec](https://github.com/quiet/libfec)
-- [construct](https://construct.readthedocs.io/en/latest/) 
-- [swig](http://www.swig.org/)
-- [requests](https://pypi.org/project/requests/)
-
-For CW decoding, the following must be installed:
-
-- [gr-satnogs](https://gitlab.com/librespacefoundation/satnogs/gr-satnogs) (2.0+)
-and related dependencies.
-
-Once all dependencies are installed, run the commands:
+Build and install with:
 
 ```
 git clone https://github.com/wbarnha/gr-gmuground.git
@@ -42,17 +22,13 @@ sudo make install
 sudo ldconfig
 ```
 
-Alternatively, you can run the `setup.sh` Bash script to install the dependencies and gr-gmuground.
+Alternatively, run `./setup.sh` to build and install gr-gmuground. It does not install GNU Radio or the optional dependencies used by some application flowgraphs.
 
 ```
-git clone https://github.com/wbarnha/gr-gmuground.git
-cd gr-gmuground
 ./setup.sh
 ```
-(Note: The guide for installing gr-fosphor [here](https://osmocom.org/projects/sdr/wiki/fosphor) indicates you must install the OpenCL libraries for Intel, AMD, or Nvidia. You must install the OpenCL library for your computer!)
-It is recommended to setup OpenCL for Intel CPUs by installing the SDK [here](https://software.seek.intel.com/intel-opencl?os=linux). Once this is complete, running `setup.sh` will take care of everything for you.`
 
-If you don't have a LimeSDR, feel free to install `cubicsdr` (It automatically installs most of the Soapy packages and it's useful to make sure everything is working fine), `python3-soapysdr`, and `soapysdr-tools` to expand your options to the RTL SDR, HackRF, etc., with [gr-soapy](https://gitlab.com/librespacefoundation/gr-soapy/).
+Some application flowgraphs depend on additional GNU Radio OOT modules and SDR hardware drivers; install the dependencies for the flowgraphs you intend to use separately.
 
 # Operation
 
