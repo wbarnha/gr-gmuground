@@ -19,7 +19,7 @@
 # Boston, MA 02110-1301, USA.
 install(FILES
     gmuground_sqrt.block.yml
-    gmuground_sqrt.block.yml
+    gmuground_maximal_ratio_combiner.block.yml
     gmuground_snr_selector.block.yml
     gmuground_sample_count.block.yml
     gmuground_ValToVar.block.yml

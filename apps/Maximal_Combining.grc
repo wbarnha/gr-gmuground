@@ -2,27 +2,11 @@ options:
   parameters:
     author: William Barnhart
     category: gmuground
-    cmake_opt: ''
-    comment: ''
-    copyright: ''
-    description: ''
-    gen_cmake: 'On'
-    gen_linking: dynamic
+    description: Calibrated coherent maximal-ratio combining
     generate_options: hb
-    hier_block_src_path: '.:'
     id: Maximal_Combining
-    max_nouts: '0'
     output_language: python
-    placement: (0,0)
-    qt_qss_theme: ''
-    realtime_scheduling: ''
-    run: 'True'
-    run_command: '{python} -u {filename}'
-    run_options: prompt
-    sizing_mode: fixed
-    thread_safe_setters: ''
-    title: ''
-    window_size: 1000,300
+    title: Maximal Ratio Combining
   states:
     bus_sink: false
     bus_source: false
@@ -32,385 +16,115 @@ options:
     state: enabled
 
 blocks:
-- name: blocks_add_xx_0
-  id: blocks_add_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [448, 224.0]
-    rotation: 0
-    state: enabled
-- name: blocks_add_xx_0_0
-  id: blocks_add_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [448, 336.0]
-    rotation: 0
-    state: enabled
-- name: blocks_add_xx_1
-  id: blocks_add_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [968, 336.0]
-    rotation: 0
-    state: enabled
-- name: blocks_divide_xx_0
-  id: blocks_divide_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [552, 144.0]
-    rotation: 0
-    state: enabled
-- name: blocks_divide_xx_0_0
-  id: blocks_divide_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [552, 448.0]
-    rotation: 0
-    state: enabled
-- name: blocks_multiply_xx_0
-  id: blocks_multiply_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [832, 368.0]
-    rotation: 0
-    state: enabled
-- name: blocks_multiply_xx_0_0
-  id: blocks_multiply_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [840, 216.0]
-    rotation: 0
-    state: enabled
-- name: blocks_throttle_0
-  id: blocks_throttle
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    ignoretag: 'True'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    samples_per_second: samp_rate
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [176, 212.0]
-    rotation: 0
-    state: bypassed
-- name: blocks_throttle_0_0
-  id: blocks_throttle
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    ignoretag: 'True'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    samples_per_second: samp_rate
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [176, 300.0]
-    rotation: 0
-    state: bypassed
-- name: digital_mpsk_snr_est_cc_0
-  id: digital_mpsk_snr_est_cc
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha: filter_alpha
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    tag_nsamples: tag_samps
-    type: '0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [168, 124.0]
-    rotation: 0
-    state: enabled
-- name: digital_mpsk_snr_est_cc_0_0
-  id: digital_mpsk_snr_est_cc
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha: filter_alpha
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    tag_nsamples: tag_samps
-    type: '0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [176, 364.0]
-    rotation: 0
-    state: enabled
 - name: filter_alpha
   id: parameter
   parameters:
-    alias: ''
-    comment: ''
-    hide: none
-    label: SNR Filter Alpha
-    short_id: ''
+    label: SNR Filter Alpha (unused)
     type: eng_float
     value: 1e-3
   states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [584, 20.0]
-    rotation: 0
-    state: true
-- name: gmuground_sqrt_0
-  id: gmuground_sqrt
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [688, 248.0]
-    rotation: 0
-    state: true
-- name: gmuground_sqrt_0_0
-  id: gmuground_sqrt
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [664, 464.0]
-    rotation: 0
-    state: true
-- name: import_0
-  id: import
-  parameters:
-    alias: ''
-    comment: ''
-    imports: import math, cmath, numpy
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [216, 20.0]
+    coordinate: [8, 8]
     rotation: 0
     state: enabled
-- name: pad_sink_0
-  id: pad_sink
+- name: tag_samps
+  id: parameter
   parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    label: out
-    num_streams: '1'
-    optional: 'False'
-    type: complex
-    vlen: '1'
+    label: Samples between tags (unused)
+    type: intx
+    value: '1000'
   states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1048, 348.0]
+    coordinate: [8, 60]
+    rotation: 0
+    state: enabled
+- name: gain1
+  id: parameter
+  parameters:
+    label: Channel 1 complex gain
+    type: complex
+    value: '1'
+  states:
+    coordinate: [208, 8]
+    rotation: 0
+    state: enabled
+- name: gain2
+  id: parameter
+  parameters:
+    label: Channel 2 complex gain
+    type: complex
+    value: '1'
+  states:
+    coordinate: [208, 60]
+    rotation: 0
+    state: enabled
+- name: noise1
+  id: parameter
+  parameters:
+    label: Channel 1 noise power
+    type: eng_float
+    value: '1'
+  states:
+    coordinate: [408, 8]
+    rotation: 0
+    state: enabled
+- name: noise2
+  id: parameter
+  parameters:
+    label: Channel 2 noise power
+    type: eng_float
+    value: '1'
+  states:
+    coordinate: [408, 60]
     rotation: 0
     state: enabled
 - name: pad_source_0
   id: pad_source
   parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
     label: horz
-    maxoutbuf: '0'
-    minoutbuf: '0'
     num_streams: '1'
-    optional: 'False'
     type: complex
     vlen: '1'
   states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [0, 212.0]
+    coordinate: [8, 180]
     rotation: 0
     state: enabled
 - name: pad_source_1
   id: pad_source
   parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
     label: vert
-    maxoutbuf: '0'
-    minoutbuf: '0'
     num_streams: '1'
-    optional: 'False'
     type: complex
     vlen: '1'
   states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [0, 300.0]
+    coordinate: [8, 240]
     rotation: 0
     state: enabled
-- name: samp_rate
-  id: parameter
+- name: mrc
+  id: gmuground_maximal_ratio_combiner
   parameters:
-    alias: ''
-    comment: ''
-    hide: none
-    label: Sample Rate
-    short_id: ''
-    type: eng_float
-    value: 2.4e6
+    gain1: gain1
+    gain2: gain2
+    noise1: noise1
+    noise2: noise2
   states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [720, 20.0]
+    coordinate: [240, 176]
     rotation: 0
-    state: disabled
-- name: tag_samps
-  id: parameter
+    state: enabled
+- name: pad_sink_0
+  id: pad_sink
   parameters:
-    alias: ''
-    comment: ''
-    hide: none
-    label: Samples between tags
-    short_id: ''
-    type: intx
-    value: '1000'
+    label: out
+    num_streams: '1'
+    type: complex
+    vlen: '1'
   states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [408, 20.0]
+    coordinate: [512, 200]
     rotation: 0
-    state: true
+    state: enabled
 
 connections:
-- [blocks_add_xx_0, '0', blocks_divide_xx_0, '1']
-- [blocks_add_xx_0_0, '0', blocks_divide_xx_0_0, '1']
-- [blocks_add_xx_1, '0', pad_sink_0, '0']
-- [blocks_divide_xx_0, '0', gmuground_sqrt_0, '0']
-- [blocks_divide_xx_0_0, '0', gmuground_sqrt_0_0, '0']
-- [blocks_multiply_xx_0, '0', blocks_add_xx_1, '1']
-- [blocks_multiply_xx_0_0, '0', blocks_add_xx_1, '0']
-- [blocks_throttle_0, '0', blocks_multiply_xx_0_0, '0']
-- [blocks_throttle_0_0, '0', blocks_multiply_xx_0, '0']
-- [digital_mpsk_snr_est_cc_0, '0', blocks_add_xx_0, '0']
-- [digital_mpsk_snr_est_cc_0, '0', blocks_add_xx_0_0, '1']
-- [digital_mpsk_snr_est_cc_0, '0', blocks_divide_xx_0, '0']
-- [digital_mpsk_snr_est_cc_0_0, '0', blocks_add_xx_0, '1']
-- [digital_mpsk_snr_est_cc_0_0, '0', blocks_add_xx_0_0, '0']
-- [digital_mpsk_snr_est_cc_0_0, '0', blocks_divide_xx_0_0, '0']
-- [gmuground_sqrt_0, '0', blocks_multiply_xx_0_0, '1']
-- [gmuground_sqrt_0_0, '0', blocks_multiply_xx_0, '1']
-- [pad_source_0, '0', blocks_throttle_0, '0']
-- [pad_source_0, '0', digital_mpsk_snr_est_cc_0, '0']
-- [pad_source_1, '0', blocks_throttle_0_0, '0']
-- [pad_source_1, '0', digital_mpsk_snr_est_cc_0_0, '0']
+- [pad_source_0, '0', mrc, '0']
+- [pad_source_1, '0', mrc, '1']
+- [mrc, '0', pad_sink_0, '0']
 
 metadata:
   file_format: 1
