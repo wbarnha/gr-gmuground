@@ -53,7 +53,7 @@ blocks:
     option2: '2'
     option3: '3'
     option4: '4'
-    options: '[0, 1, 2]'
+    options: '[0, 1]'
     orient: Qt.QHBoxLayout
     type: int
     value: '0'
@@ -75,38 +75,6 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [368, 108.0]
-    rotation: 0
-    state: true
-- name: blocks_complex_to_magphase_0
-  id: blocks_complex_to_magphase
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [648, 216.0]
-    rotation: 0
-    state: true
-- name: blocks_complex_to_magphase_0_0
-  id: blocks_complex_to_magphase
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [648, 344.0]
     rotation: 0
     state: true
 - name: blocks_delay_0_0_0
@@ -149,22 +117,6 @@ blocks:
     coordinate: [456, 228.0]
     rotation: 0
     state: enabled
-- name: blocks_magphase_to_complex_0
-  id: blocks_magphase_to_complex
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1192, 216.0]
-    rotation: 0
-    state: true
 - name: blocks_selector_1
   id: blocks_selector
   parameters:
@@ -211,58 +163,6 @@ blocks:
     coordinate: [264, 196.0]
     rotation: 0
     state: enabled
-- name: blocks_sub_xx_0
-  id: blocks_sub_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: float
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [904, 296.0]
-    rotation: 0
-    state: true
-- name: blocks_sub_xx_0_0
-  id: blocks_sub_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: float
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1048, 248.0]
-    rotation: 0
-    state: true
-- name: blocks_vector_sink_x_0
-  id: blocks_vector_sink_x
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    reserve_items: '1'
-    type: float
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [888, 384.0]
-    rotation: 0
-    state: true
 - name: freq
   id: parameter
   parameters:
@@ -375,19 +275,10 @@ blocks:
     state: true
 
 connections:
-- [blocks_complex_to_magphase_0, '0', blocks_magphase_to_complex_0, '0']
-- [blocks_complex_to_magphase_0, '1', blocks_sub_xx_0, '0']
-- [blocks_complex_to_magphase_0, '1', blocks_sub_xx_0_0, '0']
-- [blocks_complex_to_magphase_0_0, '0', blocks_vector_sink_x_0, '0']
-- [blocks_complex_to_magphase_0_0, '1', blocks_sub_xx_0, '1']
-- [blocks_delay_0_0_0, '0', blocks_complex_to_magphase_0_0, '0']
-- [blocks_delay_0_0_0_0, '0', blocks_complex_to_magphase_0, '0']
+- [blocks_delay_0_0_0, '0', pad_sink_0_0, '0']
 - [blocks_delay_0_0_0_0, '0', pad_sink_0, '0']
-- [blocks_magphase_to_complex_0, '0', pad_sink_0_0, '0']
 - [blocks_selector_1, '0', blocks_delay_0_0_0, '0']
 - [blocks_selector_1_0, '0', blocks_delay_0_0_0_0, '0']
-- [blocks_sub_xx_0, '0', blocks_sub_xx_0_0, '1']
-- [blocks_sub_xx_0_0, '0', blocks_magphase_to_complex_0, '1']
 - [pad_source_0, '0', blocks_selector_1, '1']
 - [pad_source_0, '0', blocks_selector_1_0, '0']
 - [pad_source_0_0, '0', blocks_selector_1, '0']

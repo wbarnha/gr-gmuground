@@ -397,6 +397,10 @@ blocks:
     alias: ''
     comment: ''
     filter_alpha: 1e-2
+    gain1: '1'
+    gain2: '1'
+    noise1: '1'
+    noise2: '1'
     gui_hint: (1,0,1,1)
     maxoutbuf: '0'
     minoutbuf: '0'

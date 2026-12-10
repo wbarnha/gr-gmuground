@@ -35,12 +35,14 @@ GR_PYTHON_INSTALL(
     sqrt.py
     snr_selector.py
     sample_count.py
+    maximal_ratio_combiner.py
     ValToVar.py DESTINATION ${GR_PYTHON_DIR}/gmuground
 )
 
 ########################################################################
 # Handle the unit tests
 ########################################################################
-include(GrTest)
-
-set(GR_TEST_TARGET_DEPS gnuradio-gmuground)
+add_test(
+    NAME qa_maximal_ratio_combiner
+    COMMAND ${QA_PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_maximal_ratio_combiner.py
+)

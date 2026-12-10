@@ -1,0 +1,43 @@
+id: gmuground_maximal_ratio_combiner
+label: Maximal Ratio Combiner
+category: '[gmuground]'
+
+parameters:
+-   id: gain1
+    label: Channel 1 complex gain
+    dtype: complex
+    default: '1'
+-   id: gain2
+    label: Channel 2 complex gain
+    dtype: complex
+    default: '1'
+-   id: noise1
+    label: Channel 1 noise power
+    dtype: real
+    default: '1'
+-   id: noise2
+    label: Channel 2 noise power
+    dtype: real
+    default: '1'
+
+inputs:
+-   domain: stream
+    dtype: complex
+    multiplicity: 2
+
+outputs:
+-   domain: stream
+    dtype: complex
+
+templates:
+    imports: import gmuground
+    make: gmuground.maximal_ratio_combiner(${gain1}, ${gain2}, ${noise1}, ${noise2})
+    callbacks:
+    - set_calibration(${gain1}, ${gain2}, ${noise1}, ${noise2})
+
+documentation: |-
+    Combines aligned complex streams using calibrated complex channel gains
+    and independent linear noise powers. The output is normalized to unit
+    gain for the calibrated signal. Gains must include relative phase.
+
+file_format: 1
